@@ -1,0 +1,65 @@
+pippen-voice: model weights and third-party attributions
+========================================================
+
+The releases of this repository distribute fine-tuned single-speaker English
+text-to-speech ONNX weights ("Pippen") derived from Kyutai's ungated Pocket TTS
+release without voice cloning, along with a precomputed synthetic speaker
+prompt tensor. No gated weights and no Mimi audio encoder are included.
+
+
+1. Base Model Weights & Tokenizer (CC-BY-4.0)
+   - Upstream: Kyutai — Pocket TTS (without voice cloning), `english_18m_2026-10`
+   - Source: https://huggingface.co/kyutai/pocket-tts-without-voice-cloning
+     - Weights: `languages/english_18m_2026-10/model.safetensors`
+       (revision `a7056f505a4a8ca72d8b5fb1440071d6f1a35739`)
+     - Tokenizer: `languages/english_18m_2026-10/tokenizer.model`
+       (revision `08ffc58775e62aad9409511b9591c9af626270f3`)
+   - Licence: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   - Licence URL: https://creativecommons.org/licenses/by/4.0/
+
+2. Audio Codec Decoder (CC-BY-4.0)
+   - Upstream: Kyutai — Mimi Audio Codec (decoder component only; no encoder shipped)
+   - Source: https://huggingface.co/kyutai/mimi
+   - Licence: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   - Licence URL: https://creativecommons.org/licenses/by/4.0/
+
+3. Pocket TTS Reference Code & Training Pipeline (MIT)
+   - Upstream: Kyutai Labs — `kyutai-labs/pocket-tts`
+   - Source: https://github.com/kyutai-labs/pocket-tts
+   - Licence: MIT License
+
+4. Statement of Modifications
+   - Initialized strictly from Kyutai's ungated `kyutai/pocket-tts-without-voice-cloning`
+     (`english_18m_2026-10`, 18.2M active parameters: 15.6M 1-step drifting Flow LM +
+     2.6M Mimi decoder). No weights from the gated `kyutai/pocket-tts` repository
+     and no `mimi_encoder` are shipped in this repository or its releases.
+   - Fine-tuned on a 100% synthetic, original English single-speaker dataset ("Pippen",
+     a fictional British butler assistant persona; 1,855 verified clips / 4.04 hours
+     including 359 multi-sentence passages). No real human voice was recorded,
+     sampled, or cloned at any stage.
+   - Exported to dynamic-KV-cache FP16 ONNX (`text_conditioner_fp16.onnx`,
+     `lm_main_fp16.onnx`, `lm_flow_fp16.onnx`, `mimi_decoder_fp16.onnx`) alongside
+     a precomputed 126 KB synthetic Pippen prompt tensor (`pippen_prompt_5s.f32`),
+     `bos_before_voice.f32`, SentencePiece vocabulary JSON (`vocab.json`,
+     `token_scores.json`), and runtime metadata (`bundle.json`).
+   - Because this model is derived from CC-BY-4.0 weights, the fine-tuned model
+     files distributed in this repository's releases remain licensed under CC-BY-4.0.
+
+5. Synthetic Training-Data Teacher Models (Apache-2.0)
+   The 100% synthetic training corpus was generated offline using:
+   - OpenBMB — VoxCPM2 (text-to-voice design of the original synthetic seed voice)
+     Source: https://huggingface.co/openbmb/VoxCPM2
+     Licence: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+   - Qwen — Qwen3-TTS-12Hz-1.7B-Base (synthetic multi-sentence dataset rendering)
+     Source: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base
+     Licence: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+6. Runtime Dependencies (Non-GPL)
+   - `onnxruntime-node`: MIT License (https://github.com/microsoft/onnxruntime)
+   - SentencePiece vocabulary format: Apache-2.0
+   - Zero GPL/LGPL components (no `espeak-ng`).
+
+7. Acceptable Use
+   In accordance with Kyutai's model card guidance, this model represents a
+   fictional synthetic assistant voice and must not be used for impersonation,
+   deception, fraud, or unlawful activity.
